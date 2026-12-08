@@ -1,75 +1,67 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
-const DECODE_INTERVAL_MS = 28
-
-const toHex = (value, width) => value.toString(16).toUpperCase().padStart(width, '0')
-const toChar = (byte) => (byte >= 0x20 && byte <= 0x7e ? String.fromCharCode(byte) : '.')
-
-function useDecodedCount(total) {
-  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const [count, setCount] = useState(0)
-
-  useEffect(() => {
-    if (reducedMotion) return
-    setCount(0)
-    const timer = setInterval(() => {
-      setCount((current) => {
-        if (current >= total) clearInterval(timer)
-        return current + 1
-      })
-    }, DECODE_INTERVAL_MS)
-    return () => clearInterval(timer)
-  }, [total, reducedMotion])
-
-  return reducedMotion ? total : count
+function hex(n, len) {
+  return n.toString(16).toUpperCase().padStart(len, '0')
 }
 
 export default function HexDump({ text }) {
-  const isWide = useMediaQuery('(min-width: 1024px)')
-  const bytesPerRow = isWide ? 16 : 8
-  const bytes = useMemo(() => Array.from(new TextEncoder().encode(text)), [text])
-  const decodedCount = useDecodedCount(bytes.length)
-  const [activeIndex, setActiveIndex] = useState(null)
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const perRow = wide ? 16 : 8
+  const bytes = useMemo(() => [...new TextEncoder().encode(text)], [text])
+  const [shown, setShown] = useState(0)
+  const [hovered, setHovered] = useState(null)
+
+  useEffect(() => {
+    if (reduced) return setShown(bytes.length)
+    setShown(0)
+    const id = setInterval(() => {
+      setShown((n) => {
+        if (n >= bytes.length) clearInterval(id)
+        return n + 1
+      })
+    }, 28)
+    return () => clearInterval(id)
+  }, [bytes.length, reduced])
 
   const rows = []
-  for (let offset = 0; offset < bytes.length; offset += bytesPerRow) {
-    rows.push(offset)
-  }
+  for (let i = 0; i < bytes.length; i += perRow) rows.push(i)
 
-  const cellClass = (index) =>
-    index === activeIndex ? 'bg-mark text-ink' : index < decodedCount ? 'text-ink' : 'text-muted'
+  const color = (i) => (i === hovered ? 'bg-mark text-ink' : i < shown ? 'text-ink' : 'text-muted')
 
   return (
     <div
       role="img"
       aria-label={text}
-      onMouseLeave={() => setActiveIndex(null)}
+      onMouseLeave={() => setHovered(null)}
       className="inline-block max-w-full cursor-default border-y border-rule py-3 font-mono text-[12px] leading-6 sm:text-sm sm:leading-7"
     >
-      {rows.map((offset) => (
-        <div key={offset} className="flex whitespace-pre" aria-hidden="true">
-          <span className="text-accent">{toHex(offset, 4)}</span>
+      {rows.map((start) => (
+        <div key={start} className="flex whitespace-pre" aria-hidden="true">
+          <span className="text-accent">{hex(start, 4)}</span>
           <span>{'  '}</span>
-          {Array.from({ length: bytesPerRow }, (_, column) => {
-            const index = offset + column
-            const gap = column === bytesPerRow - 1 ? '' : column % 8 === 7 ? '  ' : ' '
+          {Array.from({ length: perRow }, (_, col) => {
+            const i = start + col
+            const gap = col === perRow - 1 ? '' : col % 8 === 7 ? '  ' : ' '
             return (
-              <span key={column}>
-                <span onMouseEnter={() => setActiveIndex(index)} className={cellClass(index)}>
-                  {index < bytes.length ? toHex(bytes[index], 2) : '  '}
+              <span key={col}>
+                <span onMouseEnter={() => setHovered(i)} className={color(i)}>
+                  {i < bytes.length ? hex(bytes[i], 2) : '  '}
                 </span>
                 {gap}
               </span>
             )
           })}
           <span className="text-muted">{'  |'}</span>
-          {Array.from({ length: bytesPerRow }, (_, column) => {
-            const index = offset + column
-            if (index >= bytes.length) return <span key={column}> </span>
+          {Array.from({ length: perRow }, (_, col) => {
+            const i = start + col
+            if (i >= bytes.length) return <span key={col}> </span>
+            const b = bytes[i]
+            const ch = b >= 0x20 && b <= 0x7e ? String.fromCharCode(b) : '.'
             return (
-              <span key={column} onMouseEnter={() => setActiveIndex(index)} className={cellClass(index)}>
-                {index < decodedCount ? toChar(bytes[index]) : '·'}
+              <span key={col} onMouseEnter={() => setHovered(i)} className={color(i)}>
+                {i < shown ? ch : '·'}
               </span>
             )
           })}
