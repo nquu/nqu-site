@@ -20,8 +20,8 @@ function MessageForm() {
         name="message"
         required
         rows={5}
-        placeholder="Your message"
-        aria-label="Your message"
+        placeholder="Message me on Telegram"
+        aria-label="Message me on Telegram"
         className="w-full border border-rule bg-surface px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted focus:border-ink"
       />
       <div className="mt-4 flex flex-wrap items-center gap-4">
