@@ -67,29 +67,27 @@ body {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(24px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
 .fade-in {
-  animation: rise 0.6s ease-out both;
-}
-
-/* sections fade in as they scroll into view; browsers without scroll timelines just show them */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
-  }
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 140ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .fade-in,
-  .reveal {
-    animation: none;
+  /* keep the fade, drop the movement */
+  .fade-in {
+    animation-name: appear;
   }
 }

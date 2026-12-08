@@ -7,7 +7,7 @@ export default function Hero() {
         <h1 className="fade-in text-[clamp(3rem,10vw,7rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-ink">
           nqu
         </h1>
-        <div className="fade-in mt-10 [animation-delay:150ms]">
+        <div className="fade-in mt-10" style={{ '--i': 1 }}>
           <HexDump text="nqu" />
         </div>
       </div>

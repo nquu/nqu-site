@@ -9,7 +9,7 @@ const LINKS = [
 
 export default function Contact() {
   return (
-    <Section id="contact" title="Contact">
+    <Section id="contact" title="Contact" order={4}>
       <ul className="border-b border-rule">
         {LINKS.map(({ label, value, href }) => (
           <li key={label} className="border-t border-rule">
