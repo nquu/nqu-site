@@ -37,37 +37,35 @@ export default function HexDump({ text }) {
       onMouseLeave={() => setHovered(null)}
       className="inline-block max-w-full cursor-default border-y border-rule py-3 font-mono text-[12px] leading-6 sm:text-sm sm:leading-7"
     >
-      {rows.map((start) => (
-        <div key={start} className="flex whitespace-pre" aria-hidden="true">
-          <span className="text-accent">{hex(start, 4)}</span>
-          <span>{'  '}</span>
-          {Array.from({ length: perRow }, (_, col) => {
-            const i = start + col
-            const gap = col === perRow - 1 ? '' : col % 8 === 7 ? '  ' : ' '
-            return (
-              <span key={col}>
-                <span onMouseEnter={() => setHovered(i)} className={color(i)}>
-                  {i < bytes.length ? hex(bytes[i], 2) : '  '}
+      {rows.map((start) => {
+        const row = bytes.slice(start, start + perRow)
+        return (
+          <div key={start} className="flex whitespace-pre" aria-hidden="true">
+            <span className="text-accent">{hex(start, 4)}</span>
+            <span>{'  '}</span>
+            {row.map((b, col) => {
+              const i = start + col
+              return (
+                <span key={col} onMouseEnter={() => setHovered(i)} className={color(i)}>
+                  {hex(b, 2)}
+                  {col < row.length - 1 ? ' ' : ''}
                 </span>
-                {gap}
-              </span>
-            )
-          })}
-          <span className="text-muted">{'  |'}</span>
-          {Array.from({ length: perRow }, (_, col) => {
-            const i = start + col
-            if (i >= bytes.length) return <span key={col}> </span>
-            const b = bytes[i]
-            const ch = b >= 0x20 && b <= 0x7e ? String.fromCharCode(b) : '.'
-            return (
-              <span key={col} onMouseEnter={() => setHovered(i)} className={color(i)}>
-                {i < shown ? ch : '·'}
-              </span>
-            )
-          })}
-          <span className="text-muted">|</span>
-        </div>
-      ))}
+              )
+            })}
+            <span className="text-muted">{'  |'}</span>
+            {row.map((b, col) => {
+              const i = start + col
+              const ch = b >= 0x20 && b <= 0x7e ? String.fromCharCode(b) : '.'
+              return (
+                <span key={col} onMouseEnter={() => setHovered(i)} className={color(i)}>
+                  {i < shown ? ch : '·'}
+                </span>
+              )
+            })}
+            <span className="text-muted">|</span>
+          </div>
+        )
+      })}
     </div>
   )
 }

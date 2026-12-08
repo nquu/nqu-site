@@ -1,28 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
-function getInitial() {
+// the inline script in index.html sets the class before first paint
+const subs = new Set()
+const isDarkNow = () => document.documentElement.classList.contains('dark')
+
+function subscribe(fn) {
+  subs.add(fn)
+  return () => subs.delete(fn)
+}
+
+function toggleTheme() {
+  const next = !isDarkNow()
+  document.documentElement.classList.toggle('dark', next)
   try {
-    const saved = localStorage.getItem('theme')
-    if (saved) return saved === 'dark'
+    localStorage.setItem('theme', next ? 'dark' : 'light')
   } catch {}
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
+  subs.forEach((fn) => fn())
 }
 
 export function useTheme() {
-  const [isDark, setIsDark] = useState(getInitial)
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark)
-  }, [isDark])
-
-  function toggleTheme() {
-    setIsDark((d) => {
-      try {
-        localStorage.setItem('theme', d ? 'light' : 'dark')
-      } catch {}
-      return !d
-    })
-  }
-
+  const isDark = useSyncExternalStore(subscribe, isDarkNow, () => true)
   return { isDark, toggleTheme }
 }

@@ -8,5 +8,6 @@ export function useMediaQuery(q) {
       return () => list.removeEventListener('change', onChange)
     },
     () => window.matchMedia(q).matches,
+    () => false,
   )
 }
