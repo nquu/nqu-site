@@ -1,6 +1,3 @@
-export const CONTACT_FORM_ENDPOINT = ''
-
-export const SOCIAL_LINKS = {
-  github: 'https://github.com/nquu',
-  linkedin: 'https://www.linkedin.com/in/ayoub-guebli-68188b2b6',
-}
+export const GITHUB_URL = 'https://github.com/nquu'
+export const TELEGRAM_USERNAME = 'nikyemak'
+export const TELEGRAM_URL = `https://t.me/${TELEGRAM_USERNAME}`

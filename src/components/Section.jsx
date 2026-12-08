@@ -1,25 +1,10 @@
-import { motion } from 'framer-motion'
-
-export function Section({ id, children, className = '' }) {
+export function Section({ id, title, children }) {
   return (
-    <section id={id} className={`scroll-mt-28 px-4 py-20 md:py-28 ${className}`}>
-      <div className="mx-auto max-w-5xl">{children}</div>
+    <section id={id} className="border-t border-rule">
+      <div className="mx-auto max-w-4xl px-5 py-14 md:py-20">
+        <h2 className="font-mono text-sm text-muted">{title}</h2>
+        <div className="mt-6">{children}</div>
+      </div>
     </section>
-  )
-}
-
-export function SectionHeading({ eyebrow, title, subtitle }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.5 }}
-      className="mb-12"
-    >
-      <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
-      <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-3 max-w-2xl text-zinc-500 dark:text-zinc-400">{subtitle}</p>}
-    </motion.div>
   )
 }
