@@ -10,6 +10,9 @@ const LINKS = [
 export default function Contact() {
   return (
     <Section id="contact" title="Contact" order={4}>
+      <p className="mb-8 max-w-2xl text-xl leading-relaxed text-ink">
+        Open for commissions and business inquiries. Message me on Telegram.
+      </p>
       <ul className="border-b border-rule">
         {LINKS.map(({ label, value, href }) => (
           <li key={label} className="border-t border-rule">
