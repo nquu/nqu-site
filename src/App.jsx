@@ -4,7 +4,6 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
 
 export default function App() {
   const { isDark, toggleTheme } = useTheme()
@@ -18,7 +17,6 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }
