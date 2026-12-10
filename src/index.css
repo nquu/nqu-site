@@ -6,57 +6,49 @@
 
 :root {
   --bg: #f3f5f8;
-  --surface: #ffffff;
   --ink: #0f1b2d;
-  --body: #36455a;
   --muted: #68778c;
   --rule: #d5dbe4;
   --accent: #d1343b;
-  --comment: #2f7a4d;
   --mark: #ffe1a6;
+  color-scheme: light;
 }
 
 .dark {
   --bg: #0b1018;
-  --surface: #121925;
   --ink: #e6eaf0;
-  --body: #b3bdcb;
   --muted: #7a8799;
   --rule: #222c3b;
   --accent: #ff5c5c;
-  --comment: #7dc496;
   --mark: #5a4313;
+  color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --color-bg: var(--bg);
-  --color-surface: var(--surface);
   --color-ink: var(--ink);
-  --color-body: var(--body);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --color-comment: var(--comment);
   --color-mark: var(--mark);
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
-}
-html.dark {
-  color-scheme: dark;
+body {
+  @apply bg-bg font-sans text-ink antialiased;
 }
 
-body {
-  @apply bg-bg font-sans text-body antialiased;
+h2 {
+  @apply mt-14 mb-3 font-mono text-sm text-muted;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
   background: var(--mark);
-  color: var(--ink);
 }
 
 :focus-visible {
@@ -67,7 +59,7 @@ body {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(14px);
   }
 }
 
@@ -78,14 +70,11 @@ body {
 }
 
 .fade-in {
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 140ms);
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 180ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   /* keep the fade, drop the movement */
   .fade-in {
     animation-name: appear;
